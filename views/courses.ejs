@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Courses</title> <link rel="stylesheet" href="../public/css/style.css">
+</head>
+
+<body>
+    <h2>Course List</h2>
+
+    <a href="/courses/add">Add Course</a>
+    <br><br>
+
+    <table border="1">
+        <tr>
+            <th>Course Code</th>
+            <th>Course Title</th>
+            <th>Units</th>
+            <th>Action</th>
+        </tr>
+
+        <% courses.forEach(course=> { %>
+            <tr>
+                <td>
+                    <%= course.course_code %>
+                </td>
+                <td>
+                    <%= course.course_title %>
+                </td>
+                <td>
+                    <%= course.units %>
+                </td>
+                <td>
+                    <a href="/courses/delete/<%= course.id %>">Delete</a>
+                </td>
+            </tr>
+            <% }) %>
+    </table>
+
+    <br>
+    <a href="/dashboard">Back to Dashboard</a>
+</body>
+
+</html>

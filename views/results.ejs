@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Results</title>
+    <link rel="stylesheet" href="../public/css/style.css">
+</head>
+
+<body>
+    <h2>Student Results</h2>
+
+    <a href="/results/add">Add Result</a>
+    <br><br>
+
+    <form method="GET" action="/results/search">
+        <input type="text" name="matric" placeholder="Enter Matric Number" required>
+        <button type="submit">Search</button>
+    </form>
+    <br>
+
+
+    <table border="1">
+        <tr>
+            <th>Matric</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Score</th>
+            <th>Grade</th>
+        </tr>
+
+        <% results.forEach(result=> { %>
+            <tr>
+                <td>
+                    <%= result.matric %>
+                </td>
+                <td>
+                    <%= result.name %>
+                </td>
+                <td>
+                    <%= result.course_code %> - <%= result.course_title %>
+                </td>
+                <td>
+                    <%= result.score %>
+                </td>
+                <td>
+                    <%= result.grade %>
+                </td>
+                <td>
+                    <a href="/results/edit/<%= result.id %>">Edit</a> |
+                    <a href="/results/delete/<%= result.id %>">Delete</a> |
+                    <a href="/results/gpa/<%= result.id %>">View GPA</a> |
+                    <a href="/results/print/<%= result.id %>">Print Result</a>
+                </td>
+            </tr>
+            <% }) %>
+    </table>
+
+    <br>
+    <br>
+    <br>
+    <br>
+    <a href="/dashboard">Back to Dashboard</a>
+</body>
+
+</html>

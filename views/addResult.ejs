@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Result</title> <link rel="stylesheet" href="../public/css/style.css">
+</head>
+
+<body>
+    <h2>Add Student Result</h2>
+
+    <form method="POST" action="/results/add">
+        <label>Student:</label><br>
+        <select name="student_id" required>
+            <% students.forEach(student=> { %>
+                <option value="<%= student.id %>">
+                    <%= student.matric %> - <%= student.name %>
+                </option>
+                <% }) %>
+        </select><br><br>
+
+        <label>Course:</label><br>
+        <select name="course_id" required>
+            <% courses.forEach(course=> { %>
+                <option value="<%= course.id %>">
+                    <%= course.course_code %> - <%= course.course_title %>
+                </option>
+                <% }) %>
+        </select><br><br>
+
+        <input type="number" name="score" placeholder="Score" min="0" max="100" required><br><br>
+
+        <button type="submit">Save Result</button>
+    </form>
+
+    <br>
+    <a href="/results">Back</a>
+</body>
+
+</html>
